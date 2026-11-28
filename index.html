@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The Sacred Heart Preservation Foundation protects and preserves the historic Old Sacred Heart Church in Winlock, Washington." />
+    <title>Sacred Heart Preservation Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      : :root {
+        --ivory: #f7f2e8;
+        --paper: #fffdf7;
+        --ink: #203b35;
+        --green: #315a4e;
+        --gold: #b78a46;
+        --rust: #9d4f3c;
+        --line: #dcd3c1;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--ivory);
+        font-family: "Manrope", sans-serif;
+        line-height: 1.7;
+      }
+      h1, h2, h3 { font-family: "Cormorant Garamond", serif; line-height: 1.05; }
+      a { color: inherit; }
+      .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+      header {
+        background: rgba(247, 242, 232, .96);
+        border-bottom: 1px solid var(--line);
+        position: sticky; top: 0; z-index: 10;
+        backdrop-filter: blur(10px);
+      }
+      nav { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; }
+      .mark {
+        width: 44px; height: 44px; display: grid; place-items: center;
+        border: 2px solid var(--gold); border-radius: 50%; color: var(--rust);
+        font-family: "Cormorant Garamond", serif; font-size: 26px;
+      }
+      .brand span:last-child { max-width: 220px; line-height: 1.15; }
+      .nav-links { display: flex; align-items: center; gap: 28px; }
+      .nav-links a { text-decoration: none; font-size: 14px; font-weight: 700; }
+      .button {
+        display: inline-block; text-decoration: none; border: 1px solid var(--green);
+        background: var(--green); color: white; padding: 12px 20px;
+        border-radius: 3px; font-weight: 700; transition: .2s ease;
+      }
+      .button:hover { background: var(--ink); transform: translateY(-2px); }
+      .button.outline { background: transparent; color: var(--green); }
+      .button.outline:hover { background: var(--green); color: white; }
+      .hero {
+        min-height: 620px; display: grid; align-items: end;
+        background:
+          linear-gradient(90deg, rgba(27, 53, 47, .88) 0%, rgba(27, 53, 47, .58) 55%, rgba(27, 53, 47, .12) 100%),
+          linear-gradient(0deg, rgba(24, 45, 40, .35), transparent 50%),
+          url("https://images.unsplash.com/photo-1509237480604-9f1a45c5be7e?auto=format&fit=crop&w=1800&q=85") center/cover;
+      }
+      .hero-content { color: white; padding: 100px 0 82px; max-width: 690px; }
+      .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 700; }
+      .hero .eyebrow { color: #dfc69e; }
+      h1 { font-size: clamp(52px, 8vw, 86px); margin: 12px 0 20px; }
+      .hero p { max-width: 590px; font-size: 18px; margin: 0 0 30px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero .button { border-color: white; }
+      .hero .button:first-child { background: var(--gold); border-color: var(--gold); }
+      section { padding: 96px 0; }
+      .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+      .intro h2, .section-heading h2 { font-size: clamp(42px, 6vw, 64px); margin: 8px 0 20px; }
+      .intro p { font-size: 17px; }
+      .church-card {
+        min-height: 440px; border-radius: 4px;
+        background: url("https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1000&q=85") center/cover;
+        box-shadow: 20px 20px 0 #e1d7c2;
+      }
+      .mission { background: var(--green); color: white; }
+      .section-heading { max-width: 680px; }
+      .mission-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+      .mission-card { border-top: 1px solid rgba(255,255,255,.35); padding-top: 24px; }
+      .mission-card span { color: #d6b989; font-family: "Cormorant Garamond", serif; font-size: 34px; }
+      .mission-card h3 { font-size: 29px; margin: 8px 0 10px; }
+      .mission-card p { color: rgba(255,255,255,.78); }
+      .support { background: var(--paper); }
+      .support-box {
+        display: grid; grid-template-columns: 1.3fr .7fr; gap: 60px; align-items: center;
+        border: 1px solid var(--line); padding: 56px; background: var(--ivory);
+      }
+      .support-box h2 { font-size: clamp(42px, 6vw, 58px); margin: 8px 0 16px; }
+      .support-actions { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+      .support-actions .button { text-align: center; }
+      footer { background: #17352f; color: white; padding: 48px 0 24px; }
+      .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+      footer h3 { font-size: 25px; }
+      footer p, footer a { color: rgba(255,255,255,.72); font-size: 14px; }
+      footer a { text-decoration: none; }
+      .copyright { border-top: 1px solid rgba(255,255,255,.14); margin-top: 38px; padding-top: 20px; }
+      @media (max-width: 800px) {
+        nav { height: 72px; }
+        .nav-links a:not(.button) { display: none; }
+        .brand span:last-child { max-width: 150px; font-size: 13px; }
+        .hero { min-height: 560px; }
+        .hero-content { padding: 72px 0 60px; }
+        section { padding: 72px 0; }
+        .intro, .support-box, .footer-grid { grid-template-columns: 1fr; }
+        .mission-grid { grid-template-columns: 1fr; }
+        .intro { gap: 44px; }
+        .church-card { min-height: 330px; box-shadow: 12px 12px 0 #e1d7c2; }
+        .support-box { padding: 36px 24px; gap: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Sacred Heart Preservation Foundation home">
+          <span class="mark" aria-hidden="true">†</span>
+          <span>Sacred Heart Preservation Foundation</span>
+        </a>
+        <div class="nav-links">
+          <a href="#story">Our Story</a>
+          <a href="#mission">Mission</a>
+          <a href="#support" class="button">Support Us</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <div class="hero-content">
+            <div class="eyebrow">Winlock, Washington</div>
+            <h1>Preserving a landmark. Honoring a legacy.</h1>
+            <p>Protecting the historic Old Sacred Heart Church building for the community, for future generations, and for the stories it holds.</p>
+            <div class="hero-actions">
+              <a class="button" href="#support">Make a Donation</a>
+              <a class="button outline" href="#story" style="color:white;border-color:white">Discover Our Mission</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="story">
+        <div class="wrap intro">
+          <div>
+            <div class="eyebrow" style="color:var(--rust)">Our Church</div>
+            <h2>A sacred place in the heart of Winlock</h2>
+            <p>For generations, the Old Sacred Heart Church has stood as a meaningful landmark in Winlock. Its simple architecture and enduring presence tell the story of a close-knit community, faith, and local history.</p>
+            <p>The Sacred Heart Preservation Foundation works to ensure this historic building remains a cared-for and celebrated part of Lewis County's heritage.</p>
+          </div>
+          <div class="church-card" role="img" aria-label="Historic church architecture"></div>
+        </div>
+      </section>
+
+      <section class="mission" id="mission">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow" style="color:#d6b989">Our Mission</div>
+            <h2>Protect what matters, for those who come next</h2>
+          </div>
+          <div class="mission-grid">
+            <article class="mission-card">
+              <span>01</span>
+              <h3>Preserve</h3>
+              <p>Maintain and restore the historic church building with care and respect for its original character.</p>
+            </article>
+            <article class="mission-card">
+              <span>02</span>
+              <h3>Share</h3>
+              <p>Promote the history of the church and its role in the faith and civic life of Winlock.</p>
+            </article>
+            <article class="mission-card">
+              <span>03</span>
+              <h3>Serve</h3>
+              <p>Create a lasting community resource that can be enjoyed and learned from for years to come.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="support" id="support">
+        <div class="wrap">
+          <div class="support-box">
+            <div>
+              <div class="eyebrow" style="color:var(--rust)">Help Preserve History</div>
+              <h2>Every gift helps safeguard this landmark</h2>
+              <p>As a 501(c)(3) nonprofit, contributions may be tax-deductible to the extent allowed by law. Your support helps with preservation, maintenance, and future community use.</p>
+            </div>
+            <div class="support-actions">
+              <a class="button" href="mailto:info@sacredheartpreservation.org?subject=Donation%20Inquiry">Contact About Giving</a>
+              <a class="button outline" href="mailto:info@sacredheartpreservation.org?subject=Volunteering">Volunteer With Us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h3>Sacred Heart Preservation Foundation</h3>
+            <p>Preserving the historic Old Sacred Heart Church in Winlock, Washington.</p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <p><a href="#story">Our Story</a><br><a href="#mission">Mission</a><br><a href="#support">Support</a></p>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <p>Winlock, Washington<br><a href="mailto:info@sacredheartpreservation.org">info@sacredheartpreservation.org</a></p>
+          </div>
+        </div>
+        <p class="copyright">© <span id="year"></span> Sacred Heart Preservation Foundation</p>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
